@@ -1,179 +1,224 @@
-# Satisfaction Project
+# Glovo Review Satisfaction Project
 
-Predicting customer satisfaction with Glovo from app-store reviews, plus a questionnaire study on what drives satisfaction with food delivery.
+This project explores Glovo app reviews and their star ratings. It includes the collected CSV data, a cleaned version, Python scripts for analysis, and saved charts.
 
-This file explains what the project is and gives every command you need, in order, to get it running on your computer (Windows, PowerShell).
+> **Start here:** the datasets are already included in this GitHub repository. You do not need to collect or download them separately to follow the analysis.
 
----
+## Find the data on GitHub
 
-## 1. What the project is
+Open the repository’s **data** folder:
 
-There are two parts:
+- [Clean reviews (`data/clean/glovo_reviews_clean.csv`)](data/clean/glovo_reviews_clean.csv) — use this file for analysis.
+- [Raw reviews (`data/raw/glovo_reviews_raw.csv`)](data/raw/glovo_reviews_raw.csv) — original collected reviews before cleaning.
 
-1. **Review analysis.** We collected about 6,600 public Glovo reviews (Oct 2023 to Oct 2026) and study what they say. Each review has a star rating, which we turn into a yes/no label called `high_satisfaction`.
-2. **Questionnaire.** The reviews have no ratings per factor (speed, price, support...), so we run our own survey to measure those. The reviews support the story and the comment analysis. The questionnaire feeds the main model.
+To download a CSV from GitHub, open its link, then click **Download raw file**. You can also download the whole project with Git using the instructions below.
 
-### Key facts to know
+Both files contain 6,600 reviews. The data covers October 19, 2023 through October 21, 2026. The review collector requests Glovo reviews from the Tunisia Google Play store in French, Arabic, and English.
 
-- **Target variable:** `high_satisfaction` = 1 if the review is positive, 0 if not. About 63% of reviews are "high".
-- **Ratings are U-shaped:** most reviews are 1 star or 5 stars, very few in between. So the model mostly learns "very unhappy vs happy".
-- **Languages are mixed:** French, English, Arabic script, and **Arabizi** (Arabic written with Latin letters and numbers, like `5dhit` or `3lia`). About 3 to 5% of reviews are Arabizi, in both Tunisian and Moroccan dialects.
-- **The reviews come from several countries**, not only Tunisia.
-- **The newest quarter (2026Q4) is partial** and the first period is cut by our scraping limit, so don't read them as full quarters.
+### What is in the files?
 
----
-
-## 2. Project structure
-
-```
-satisfaction-project/
-├── data/
-│   └── clean/
-│       └── glovo_reviews_clean.csv   <- cleaned reviews (main dataset)
-├── check_arabizi.py                  <- estimates how many reviews contain Arabizi
-├── requirements.txt                  <- list of Python libraries to install
-├── .gitignore                        <- files Git must not upload (venv, caches)
-└── README.md                         <- this file
-```
-
-The `venv/` folder (your Python environment) is **not** in GitHub. You create it yourself in step 2 below.
-
-### Main columns in `glovo_reviews_clean.csv`
-
-| Column | Meaning |
+| File | Useful columns |
 |---|---|
-| `content` | the original review text |
-| `text_norm` | the cleaned, lowercase version used for analysis |
-| `high_satisfaction` | the target: 1 = high, 0 = not high |
+| Raw CSV | `content` (review text), `score` (1–5 stars), `at` (date), `reviewId`, and other review details |
+| Clean CSV | `content`, `text_norm` (lowercase review text), `score`, `at`, `high_satisfaction`, `n_chars`, `n_words`, `has_arabic`, and `is_repeated_text` |
 
-(The file has more columns, such as the star score and date.)
+`high_satisfaction` is the project’s label: `1` means a rating of 4 or 5 stars; `0` means 1, 2, or 3 stars. The project currently contains review-analysis scripts; it does not contain a questionnaire or a trained prediction model.
 
----
+## Run it from the terminal: quick steps
 
-## 3. Setup (do this once)
+Open PowerShell. Run each step in order. You only need to download the project and create its environment once.
 
-### Requirements
+### First time: download and set up
 
-- **Python 3.10 or newer** (check with `python --version`)
-- **Git** (check with `git --version`)
-- A GitHub account, with access to the repository
+1. **Download the project** (skip this if you already have the project folder):
 
-### Step 1: Download the project
+   ```powershell
+   git clone https://github.com/Seddik-Ben-Hamouda/satisfaction-project.git
+   cd satisfaction-project
+   ```
 
-Open PowerShell, go to the folder where you want the project, then run:
+2. **Create the Python environment** (only once, from the project folder):
+
+   ```powershell
+   python -m venv venv
+   ```
+
+3. **Activate the environment** (do this whenever you open a new PowerShell window):
+
+   ```powershell
+   .\venv\Scripts\Activate.ps1
+   ```
+
+   When it is active, `(venv)` appears at the start of the terminal prompt.
+
+4. **Install the libraries** (only once, after activating the environment):
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+5. **Run an analysis script** to check the setup and data:
+
+   ```powershell
+   python check_arabizi.py
+   ```
+
+   To create the charts too, run:
+
+   ```powershell
+   python make_charts.py
+   ```
+
+### Next time: run the project again
+
+Open PowerShell in the project folder, activate the environment, then run the script you want:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+python check_arabizi.py
+```
+
+Replace `check_arabizi.py` with another script name from the [analysis steps](#run-the-analysis) when needed. Run commands from the project folder so the scripts can find the CSV files.
+
+### Exit or re-enter the environment
+
+- **Exit** the environment in the current terminal:
+
+  ```powershell
+  deactivate
+  ```
+
+  `(venv)` will disappear from the prompt. This does not delete the environment.
+- **Re-enter** it later from the project folder:
+
+  ```powershell
+  .\venv\Scripts\Activate.ps1
+  ```
+
+## Install and run (Windows / PowerShell)
+
+You need Git and Python 3.10 or newer. Check that they are installed:
+
+```powershell
+git --version
+python --version
+```
+
+### 1. Download the project
+
+In PowerShell, go to the folder where you want the project, then run:
 
 ```powershell
 git clone https://github.com/Seddik-Ben-Hamouda/satisfaction-project.git
 cd satisfaction-project
 ```
 
-### Step 2: Create your own Python environment
+If you already have the project, open PowerShell in its folder instead. Run the remaining commands from the project root (the folder containing `README.md`).
 
-A "virtual environment" is a private box of libraries for this project, so it doesn't mix with other things on your computer.
+### 2. Create and activate a Python environment
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-When it works, you see `(venv)` at the start of your terminal line. You must activate it **every time you open a new terminal**.
+When activation works, `(venv)` appears at the start of the command prompt. Activate it again whenever you open a new PowerShell window.
 
-> **If PowerShell says "running scripts is disabled":** run this once, then activate again:
-> ```powershell
-> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-> ```
-
-### Step 3: Install the libraries
+If PowerShell says script execution is disabled, allow local scripts for your user, then activate the environment again:
 
 ```powershell
-pip install -r requirements.txt
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+.\venv\Scripts\Activate.ps1
 ```
 
-### Step 4: Check that everything works
+### 3. Install the project libraries
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+## View and inspect the dataset
+
+The CSV files are in the `data` folder. You can open either one in Excel or another spreadsheet program. For a quick preview in Python, with the environment activated and PowerShell at the project root, run:
 
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
+python -c "import pandas as pd; df=pd.read_csv('data/clean/glovo_reviews_clean.csv'); print('Rows and columns:', df.shape); print(df[['content','score','high_satisfaction']].head())"
+```
+
+The first command lets Windows display all characters in reviews. The result should show `Rows and columns: (6600, 11)` and the first five reviews with their star scores and satisfaction labels.
+
+## Run the analysis
+
+Run these commands from the project root, with the virtual environment activated:
+
+```powershell
+python explore_reviews.py
+python explore_reviews_2.py
 python check_arabizi.py
+python make_charts.py
 ```
 
-You should see a share of about `0.029` and a table with two rows (`False` and `True`). If you do, you are ready.
+- `explore_reviews.py` prints dataset details, missing values, rating counts, and sample reviews.
+- `explore_reviews_2.py` checks review text, duplicates, Arabic-script usage, and yearly ratings.
+- `check_arabizi.py` estimates how many reviews contain words written with Latin letters and digits, then prints a sample.
+- `make_charts.py` recreates the charts in `figures/`.
 
-> The `$env:PYTHONIOENCODING="utf-8"` line stops Windows from crashing when it prints Arabic characters. You need to run it once per terminal window.
+The chart images are already included in the repository: see [figures/](figures/). Running `make_charts.py` updates those files.
 
----
+There is no separate automated test suite in this repository. Running the analysis scripts above is the available way to check that the data and setup work.
 
-## 4. Daily workflow with Git
+## Rebuild the cleaned dataset (optional)
 
-Git is how we share work without overwriting each other. Follow this order **every time**.
-
-**Before you start working: get the latest version**
+If you intentionally want to regenerate the cleaned CSV from the raw CSV, run:
 
 ```powershell
-git pull origin main
+python clean_reviews.py
 ```
 
-**After you change or add something: save and share it**
+This overwrites `data/clean/glovo_reviews_clean.csv`. Do not edit the CSV by hand; make any cleaning changes in the script so they can be repeated.
+
+## Collect fresh reviews (optional)
+
+`collect_reviews.py` fetches reviews from Google Play and overwrites `data/raw/glovo_reviews_raw.csv`. This is **not needed** to use the datasets included in GitHub. The collector needs the extra `google-play-scraper` package, which is not listed in `requirements.txt`; install it only if you intend to collect reviews:
 
 ```powershell
-git add .
-git commit -m "Short message saying what you changed"
-git push
+python -m pip install google-play-scraper
+python collect_reviews.py
 ```
 
-What each command does:
+Collected results may differ from the committed data. Review collection depends on what Google Play makes available at the time you run it.
 
-- `git pull` downloads what the others have pushed.
-- `git add .` selects all your changes for the next snapshot.
-- `git commit -m "..."` saves the snapshot on your computer. Write a clear message, like "Add chart of stars by quarter".
-- `git push` uploads it to GitHub so the others can see it.
+## Project files
 
-**Good habits**
+```text
+satisfaction-project/
+├── data/
+│   ├── raw/glovo_reviews_raw.csv       # Original collected reviews
+│   └── clean/glovo_reviews_clean.csv   # Cleaned analysis dataset
+├── figures/                            # Saved chart images
+├── check_arabizi.py                    # Estimate Arabizi-like text share
+├── clean_reviews.py                    # Build the cleaned CSV
+├── collect_reviews.py                  # Optional Google Play collection
+├── explore_reviews.py                  # Dataset summary
+├── explore_reviews_2.py                # Text and year checks
+├── make_charts.py                      # Create chart images
+├── requirements.txt                    # Python dependencies
+└── README.md
+```
 
-- Always `git pull` before you start.
-- Don't edit the same file as someone else at the same time. Tell each other who works on what.
-- If Git says **"Please tell me who you are"**, run this once (with your own details):
-  ```powershell
-  git config --global user.name "Your Name"
-  git config --global user.email "your@email.com"
-  ```
-- If a push is rejected, run `git pull origin main`, then push again.
+## Common problems
 
----
-
-## 5. Rules for working with the data
-
-1. **Never remove digits inside words when cleaning text.** In Arabizi, digits are letters: the `5` in `5dhit` is a sound. Removing digits destroys the words. Digits-only tokens like `2024` are fine to handle separately.
-2. **Don't edit the original data by hand.** Change the data with scripts, so anyone can re-run them and get the same result.
-3. **Always read the sample, not only the statistics.** Print 20 random rows before trusting a number. A rule that looks fine on paper often catches the wrong things.
-4. **Keep file paths relative** (like `data/clean/glovo_reviews_clean.csv`), never `C:\Users\...`, so the code runs on both our computers.
-5. **Do not push `venv/`.** The `.gitignore` already blocks it.
-
----
-
-## 6. Glossary
-
-| Term | Meaning |
+| Problem | What to try |
 |---|---|
-| **Repository (repo)** | the project folder tracked by Git |
-| **Commit** | a saved snapshot of the project |
-| **Push / Pull** | upload your commits / download others' commits |
-| **Remote (`origin`)** | the copy of the repo hosted on GitHub |
-| **Virtual environment (`venv`)** | a private set of Python libraries for this project |
-| **Arabizi** | Arabic dialect written with Latin letters and numbers (`3lia`, `a7sen`) |
-| **Target variable** | what the model tries to predict (`high_satisfaction`) |
-| **Stopwords** | very common words (like "the", "et", "sans") that carry little meaning |
+| `python` is not recognized | Install Python and enable **Add Python to PATH** during setup; then reopen PowerShell. |
+| The environment does not activate | From the project root, run `.\venv\Scripts\Activate.ps1`. If script execution is blocked, follow the PowerShell policy step above. |
+| `ModuleNotFoundError` | Activate `venv`, then run `python -m pip install -r requirements.txt` again. |
+| A script cannot find a CSV | Change to the project root (`cd satisfaction-project`) before running it. |
+| Arabic text does not display correctly | In PowerShell, run `$env:PYTHONIOENCODING="utf-8"` and retry the command. |
 
----
+## A few data-handling notes
 
-## 7. Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `python` is not recognized | Reinstall Python and tick "Add Python to PATH", or try `py` instead of `python` |
-| `(venv)` doesn't show up | Re-run `.\venv\Scripts\Activate.ps1` from the project folder |
-| `ModuleNotFoundError` | The venv isn't active, or run `pip install -r requirements.txt` again |
-| `UnicodeEncodeError` when printing | Run `$env:PYTHONIOENCODING="utf-8"` |
-| Script can't find the CSV | Make sure you run it from the project root (`cd satisfaction-project`) |
-| Git push rejected | Run `git pull origin main`, then `git push` |
-
-If something else breaks, copy the **full** error message and send it to the group.
+- Keep file paths relative to the project, such as `data/clean/glovo_reviews_clean.csv`.
+- Do not remove digits from words when cleaning review text: digits can be part of Arabizi, Arabic dialect written with Latin letters and numbers.
+- The newest and oldest dates are the limits of this collected dataset; do not assume the dates represent complete periods.
