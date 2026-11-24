@@ -5,7 +5,7 @@ from collections import Counter
 import pandas as pd
 import matplotlib.pyplot as plt
 
-os.makedirs("figures", exist_ok=True)
+os.makedirs("figures/glovo_reviews", exist_ok=True)
 
 df = pd.read_csv("data/clean/glovo_reviews_clean.csv", keep_default_na=False)
 df["at"] = pd.to_datetime(df["at"])
@@ -19,7 +19,7 @@ plt.bar(counts.index, counts.values, color=colors)
 plt.xlabel("Stars")
 plt.ylabel("Number of reviews")
 plt.title("Glovo Tunisia: stars (red = not high, blue = high)")
-plt.savefig("figures/01_score_distribution.png", dpi=150, bbox_inches="tight")
+plt.savefig("figures/glovo_reviews/01_score_distribution.png", dpi=150, bbox_inches="tight")
 plt.close()
 
 # Chart 2: volume and average score per quarter
@@ -34,7 +34,7 @@ ax2.set_ylabel("Mean stars")
 ax2.set_ylim(1, 5)
 plt.setp(ax1.get_xticklabels(), rotation=45, ha="right")
 ax1.set_title("Reviews and mean score per quarter")
-plt.savefig("figures/02_trend_by_quarter.png", dpi=150, bbox_inches="tight")
+plt.savefig("figures/glovo_reviews/02_trend_by_quarter.png", dpi=150, bbox_inches="tight")
 plt.close()
 
 # Chart 3: review length by stars
@@ -45,7 +45,7 @@ plt.xticks([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])
 plt.xlabel("Stars")
 plt.ylabel("Words per review")
 plt.title("Review length by stars")
-plt.savefig("figures/03_length_by_score.png", dpi=150, bbox_inches="tight")
+plt.savefig("figures/glovo_reviews/03_length_by_score.png", dpi=150, bbox_inches="tight")
 plt.close()
 
 # Chart 4: share of high satisfaction by script
@@ -58,7 +58,7 @@ for i, (m, c) in enumerate(zip(g["mean"], g["count"])):
 plt.ylim(0, 1)
 plt.ylabel("Share of high satisfaction (4-5 stars)")
 plt.title("High satisfaction by script")
-plt.savefig("figures/04_script_vs_satisfaction.png", dpi=150, bbox_inches="tight")
+plt.savefig("figures/glovo_reviews/04_script_vs_satisfaction.png", dpi=150, bbox_inches="tight")
 plt.close()
 
 # Chart 5: most frequent words in 1-star vs 5-star reviews
@@ -89,7 +89,7 @@ for ax, words, title, col in [
     w, n = zip(*words)
     ax.barh(w[::-1], n[::-1], color=col)
     ax.set_title(title)
-plt.savefig("figures/05_top_words.png", dpi=150, bbox_inches="tight")
+plt.savefig("figures/glovo_reviews/05_top_words.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-print("charts saved in figures/")
+print("Review charts saved in figures/glovo_reviews/")

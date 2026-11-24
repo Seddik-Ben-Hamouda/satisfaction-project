@@ -1,19 +1,21 @@
 # Glovo Review Satisfaction Project
 
-This project explores Glovo app reviews and their star ratings. It includes the collected CSV data, a cleaned version, Python scripts for analysis, and saved charts.
+This project studies Glovo user satisfaction using Google Play reviews and a user questionnaire. It includes data collection and cleaning scripts, review analysis, and charts.
 
-> **Start here:** the datasets are already included in this GitHub repository. You do not need to collect or download them separately to follow the analysis.
+> **Start here:** the raw and cleaned app-review datasets are included in this GitHub repository. The survey export and cleaned survey file are currently local to this working copy and are not included in a fresh clone.
 
 ## Find the data on GitHub
 
-Open the repository’s **data** folder:
+The project separates original data from analysis-ready data:
 
 - [Clean reviews (`data/clean/glovo_reviews_clean.csv`)](data/clean/glovo_reviews_clean.csv) — use this file for analysis.
 - [Raw reviews (`data/raw/glovo_reviews_raw.csv`)](data/raw/glovo_reviews_raw.csv) — original collected reviews before cleaning.
+- `data/enquête-satisfaction/` — the local Google Form export.
+- `data/clean/glovo_survey_clean.csv` — the local cleaned survey file, containing recent Glovo users prepared for analysis.
 
 To download a CSV from GitHub, open its link, then click **Download raw file**. You can also download the whole project with Git using the instructions below.
 
-Both files contain 6,600 reviews. The data covers October 19, 2023 through October 21, 2026. The review collector requests Glovo reviews from the Tunisia Google Play store in French, Arabic, and English.
+The raw and cleaned review files each contain 6,600 reviews. The data covers October 19, 2023 through October 21, 2026. The review collector requests Glovo reviews from the Tunisia Google Play store in French, Arabic, and English.
 
 ### What is in the files?
 
@@ -22,7 +24,7 @@ Both files contain 6,600 reviews. The data covers October 19, 2023 through Octob
 | Raw CSV | `content` (review text), `score` (1–5 stars), `at` (date), `reviewId`, and other review details |
 | Clean CSV | `content`, `text_norm` (lowercase review text), `score`, `at`, `high_satisfaction`, `n_chars`, `n_words`, `has_arabic`, and `is_repeated_text` |
 
-`high_satisfaction` is the project’s label: `1` means a rating of 4 or 5 stars; `0` means 1, 2, or 3 stars. The project currently contains review-analysis scripts; it does not contain a questionnaire or a trained prediction model.
+`high_satisfaction` is the review label: `1` means a rating of 4 or 5 stars; `0` means 1, 2, or 3 stars. The survey asks users to rate Glovo service factors and overall satisfaction. Model training and the prediction interface are planned next steps.
 
 ## Run it from the terminal: quick steps
 
@@ -60,13 +62,13 @@ Open PowerShell. Run each step in order. You only need to download the project a
 5. **Run an analysis script** to check the setup and data:
 
    ```powershell
-   python check_arabizi.py
+   python scripts\analysis\check_arabizi.py
    ```
 
    To create the charts too, run:
 
    ```powershell
-   python make_charts.py
+   python scripts\analysis\make_review_charts.py
    ```
 
 ### Next time: run the project again
@@ -75,10 +77,10 @@ Open PowerShell in the project folder, activate the environment, then run the sc
 
 ```powershell
 .\venv\Scripts\Activate.ps1
-python check_arabizi.py
+python scripts\analysis\check_arabizi.py
 ```
 
-Replace `check_arabizi.py` with another script name from the [analysis steps](#run-the-analysis) when needed. Run commands from the project folder so the scripts can find the CSV files.
+Run commands from the project folder so the scripts can find the CSV files.
 
 ### Exit or re-enter the environment
 
@@ -153,18 +155,20 @@ The first command lets Windows display all characters in reviews. The result sho
 Run these commands from the project root, with the virtual environment activated:
 
 ```powershell
-python explore_reviews.py
-python explore_reviews_2.py
-python check_arabizi.py
-python make_charts.py
+python scripts\analysis\explore_reviews.py
+python scripts\analysis\explore_review_text.py
+python scripts\analysis\check_arabizi.py
+python scripts\analysis\make_review_charts.py
+python scripts\analysis\analyze_survey.py
 ```
 
 - `explore_reviews.py` prints dataset details, missing values, rating counts, and sample reviews.
-- `explore_reviews_2.py` checks review text, duplicates, Arabic-script usage, and yearly ratings.
+- `explore_review_text.py` checks review text, duplicates, Arabic-script usage, and yearly ratings.
 - `check_arabizi.py` estimates how many reviews contain words written with Latin letters and digits, then prints a sample.
-- `make_charts.py` recreates the charts in `figures/`.
+- `make_review_charts.py` recreates review charts in `figures/glovo_reviews/`.
+- `analyze_survey.py` summarizes survey responses and saves charts in `figures/glovo_survey/`.
 
-The chart images are already included in the repository: see [figures/](figures/). Running `make_charts.py` updates those files.
+Review charts are in [figures/glovo_reviews/](figures/glovo_reviews/), and survey charts are in `figures/glovo_survey/`.
 
 There is no separate automated test suite in this repository. Running the analysis scripts above is the available way to check that the data and setup work.
 
@@ -173,10 +177,16 @@ There is no separate automated test suite in this repository. Running the analys
 If you intentionally want to regenerate the cleaned CSV from the raw CSV, run:
 
 ```powershell
-python clean_reviews.py
+python scripts\data\clean_reviews.py
 ```
 
 This overwrites `data/clean/glovo_reviews_clean.csv`. Do not edit the CSV by hand; make any cleaning changes in the script so they can be repeated.
+
+To rebuild the cleaned survey dataset from the form export:
+
+```powershell
+python scripts\data\clean_survey.py
+```
 
 ## Collect fresh reviews (optional)
 
@@ -184,7 +194,7 @@ This overwrites `data/clean/glovo_reviews_clean.csv`. Do not edit the CSV by han
 
 ```powershell
 python -m pip install google-play-scraper
-python collect_reviews.py
+python scripts\data\collect_reviews.py
 ```
 
 Collected results may differ from the committed data. Review collection depends on what Google Play makes available at the time you run it.
@@ -194,15 +204,24 @@ Collected results may differ from the committed data. Review collection depends 
 ```text
 satisfaction-project/
 ├── data/
-│   ├── raw/glovo_reviews_raw.csv       # Original collected reviews
-│   └── clean/glovo_reviews_clean.csv   # Cleaned analysis dataset
-├── figures/                            # Saved chart images
-├── check_arabizi.py                    # Estimate Arabizi-like text share
-├── clean_reviews.py                    # Build the cleaned CSV
-├── collect_reviews.py                  # Optional Google Play collection
-├── explore_reviews.py                  # Dataset summary
-├── explore_reviews_2.py                # Text and year checks
-├── make_charts.py                      # Create chart images
+│   ├── raw/                            # Original app reviews
+│   ├── enquête-satisfaction/           # Google Form export
+│   └── clean/                          # Clean review and survey datasets
+├── figures/
+│   ├── glovo_reviews/                  # Review charts
+│   └── glovo_survey/                   # Survey charts
+├── scripts/
+│   ├── data/
+│   │   ├── collect_reviews.py          # Optional Google Play collection
+│   │   ├── clean_reviews.py            # Clean app-review data
+│   │   └── clean_survey.py             # Clean the Google Form export
+│   ├── analysis/
+│   │   ├── explore_reviews.py          # Review dataset summary
+│   │   ├── explore_review_text.py      # Review-text checks
+│   │   ├── check_arabizi.py            # Estimate Arabizi-like text share
+│   │   ├── make_review_charts.py       # Create review charts
+│   │   └── analyze_survey.py           # Analyze survey and create charts
+│   └── modeling/                       # Model training/evaluation (planned)
 ├── requirements.txt                    # Python dependencies
 └── README.md
 ```
