@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore aggregate findings from the Glovo satisfaction survey."
+    >
+    <title>Survey Insights | Glovo Customer Insights</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+    <script src="survey.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="Glovo customer insights home">
+          <img src="assets/glovo-logo.jpg" alt="Glovo">
+          <span class="brand-caption">CUSTOMER INSIGHTS</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="visually-hidden">Toggle navigation</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="#satisfaction">Satisfaction</a>
+          <a href="#service-ratings">Service ratings</a>
+          <a href="#groups">Groups</a>
+          <a class="nav-cta" href="#associations">What is associated?</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="dashboard-hero section-wrap">
+        <a class="back-link" href="index.html">← Back to project overview</a>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SURVEY DASHBOARD</p>
+        <h1>What did the survey respondents tell us?</h1>
+        <p class="dashboard-intro">
+          Explore satisfaction scores, ratings for all eight service areas,
+          and how results varied across respondent groups.
+        </p>
+        <p class="data-status" id="survey-status" role="status">
+          Loading the aggregated survey summary...
+        </p>
+      </section>
+
+      <section class="dashboard-kpis section-wrap" aria-label="Survey summary">
+        <article class="dashboard-kpi">
+          <span class="kpi-value" data-stat="responses">--</span>
+          <span class="kpi-title">survey responses</span>
+          <span class="kpi-help">Recent Glovo users included in the cleaned survey</span>
+        </article>
+        <article class="dashboard-kpi">
+          <span class="kpi-value"><span data-stat="mean-satisfaction">--</span><small>/5</small></span>
+          <span class="kpi-title">average overall satisfaction</span>
+          <span class="kpi-help">Self-reported satisfaction rating</span>
+        </article>
+        <article class="dashboard-kpi kpi-positive">
+          <span class="kpi-value" data-stat="high-satisfaction">--</span>
+          <span class="kpi-title">high satisfaction</span>
+          <span class="kpi-help">Overall rating of 4 or 5</span>
+        </article>
+        <article class="dashboard-kpi kpi-neutral">
+          <span class="kpi-value" data-stat="lower-satisfaction">--</span>
+          <span class="kpi-title">lower satisfaction</span>
+          <span class="kpi-help">Overall rating of 1, 2, or 3</span>
+        </article>
+      </section>
+
+      <section class="dashboard-section section-wrap" id="satisfaction">
+        <div class="dashboard-heading">
+          <p class="eyebrow">OVERALL SATISFACTION</p>
+          <h2>How were the overall scores distributed?</h2>
+          <p>
+            The chart shows how many people selected each score from 1 to 5.
+            The average score is <strong data-stat="mean-satisfaction-copy">--</strong> out of 5.
+          </p>
+        </div>
+        <figure class="chart-card chart-card-narrow">
+          <img
+            src="assets/survey/01_overall_satisfaction.png"
+            alt="Bar chart showing counts for overall satisfaction scores 1 to 5: 6, 11, 23, 32, and 12 respondents."
+            loading="lazy"
+          >
+          <figcaption>
+            Ratings 4-5 are grouped as high satisfaction for the prediction model;
+            ratings 1-3 are grouped as lower satisfaction.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="dashboard-section dashboard-section-tinted" id="service-ratings">
+        <div class="section-wrap">
+          <div class="dashboard-heading">
+            <p class="eyebrow">EIGHT SERVICE AREAS</p>
+            <h2>What worked well, and what needs attention?</h2>
+            <p>
+              Average score is out of 5. The response count can differ by area
+              because some respondents skipped individual ratings.
+            </p>
+          </div>
+
+          <div class="dashboard-two-column">
+            <figure class="chart-card">
+              <img
+                src="assets/survey/02_factor_ratings.png"
+                alt="Horizontal bar chart comparing the average rating of each of the eight Glovo service factors."
+                loading="lazy"
+              >
+              <figcaption>Higher averages mean respondents gave that service area better ratings.</figcaption>
+            </figure>
+
+            <div class="table-card">
+              <h3>All service-factor averages</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Service area</th><th scope="col">Average / 5</th><th scope="col">Responses</th></tr>
+                  </thead>
+                  <tbody id="factor-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-grid" id="factor-highlights" aria-label="Main service rating findings"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-section section-wrap" id="groups">
+        <div class="dashboard-heading">
+          <p class="eyebrow">RESPONDENT GROUPS</p>
+          <h2>How did satisfaction vary between groups?</h2>
+          <p>
+            These are comparisons within this survey, not proof that age,
+            ordering frequency, or order problems caused a score to change.
+          </p>
+        </div>
+
+        <figure class="chart-card">
+          <img
+            src="assets/survey/03_satisfaction_by_group.png"
+            alt="Three bar charts showing average satisfaction by age group, food-delivery frequency, and whether a respondent had a recent order problem."
+            loading="lazy"
+          >
+          <figcaption>Each bar shows the group's average satisfaction and number of responses.</figcaption>
+        </figure>
+        <div class="group-tables" id="group-tables"></div>
+      </section>
+
+      <section class="dashboard-section dashboard-section-tinted" id="associations">
+        <div class="section-wrap">
+          <div class="dashboard-heading">
+            <p class="eyebrow">RATINGS AND SATISFACTION</p>
+            <h2>Which service ratings moved together with satisfaction?</h2>
+            <p>
+              Spearman correlation describes how two ratings tended to move
+              together in these responses. It does not show cause and effect.
+            </p>
+          </div>
+
+          <div class="dashboard-two-column">
+            <figure class="chart-card">
+              <img
+                src="assets/survey/04_factor_satisfaction_association.png"
+                alt="Horizontal bar chart of Spearman associations between eight service ratings and overall satisfaction."
+                loading="lazy"
+              >
+              <figcaption>Values closer to 1 indicate a stronger positive association in this sample.</figcaption>
+            </figure>
+
+            <div class="table-card">
+              <h3>Association values</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Service area</th><th scope="col">Spearman ρ</th><th scope="col">Responses</th></tr>
+                  </thead>
+                  <tbody id="association-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section section-wrap" id="intentions">
+        <div class="dashboard-heading">
+          <p class="eyebrow">FUTURE INTENTIONS</p>
+          <h2>Would respondents recommend or keep using Glovo?</h2>
+        </div>
+        <div class="intent-grid">
+          <article class="table-card">
+            <h3>Recommend Glovo to a friend</h3>
+            <div class="intent-list" id="recommendation-results"></div>
+          </article>
+          <article class="table-card">
+            <h3>Continue using Glovo</h3>
+            <div class="intent-list" id="continue-results"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-note section-wrap">
+        <h2>How to read this dashboard</h2>
+        <ul>
+          <li>It summarizes 84 cleaned survey responses; it is not a census of all Glovo customers.</li>
+          <li>These are customer opinions, not internal order, delivery-time, or refund-system measurements.</li>
+          <li>Counts vary because some service-factor questions were left unanswered.</li>
+          <li>Individual survey responses and written comments are not displayed.</li>
+        </ul>
+        <p class="data-error" id="survey-error" hidden></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-wrap footer-inner">
+        <p>Independent student project · Not affiliated with or endorsed by Glovo</p>
+        <p>Survey findings describe this sample only and should not be read as causal conclusions.</p>
+      </div>
+    </footer>
+  </body>
+</html>

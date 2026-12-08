@@ -1,0 +1,59 @@
+{
+  "source": "data/clean/glovo_survey_clean.csv",
+  "responses": 84,
+  "overall_satisfaction": {
+    "mean": 3.39,
+    "counts": {
+      "1": 6,
+      "2": 11,
+      "3": 23,
+      "4": 32,
+      "5": 12
+    },
+    "high_satisfaction": 44,
+    "lower_satisfaction": 40
+  },
+  "service_factors": [
+    { "name": "Delivery speed", "mean": 3.34, "responses": 82 },
+    { "name": "Order accuracy", "mean": 3.67, "responses": 82 },
+    { "name": "Food condition", "mean": 3.42, "responses": 81 },
+    { "name": "Price and fees", "mean": 3.5, "responses": 76 },
+    { "name": "Customer service", "mean": 3.0, "responses": 80 },
+    { "name": "Refunds and complaints", "mean": 2.77, "responses": 74 },
+    { "name": "Courier behavior", "mean": 3.9, "responses": 78 },
+    { "name": "App usability", "mean": 3.92, "responses": 77 }
+  ],
+  "group_comparisons": {
+    "Age group": [
+      { "name": "Under 20", "responses": 17, "mean_satisfaction": 3.35 },
+      { "name": "20-25", "responses": 33, "mean_satisfaction": 3.39 },
+      { "name": "26-35", "responses": 15, "mean_satisfaction": 3.47 },
+      { "name": "36+", "responses": 19, "mean_satisfaction": 3.37 }
+    ],
+    "Food-delivery frequency": [
+      { "name": "Rarely", "responses": 23, "mean_satisfaction": 3.39 },
+      {
+        "name": "A few times per month",
+        "responses": 31,
+        "mean_satisfaction": 3.16
+      },
+      { "name": "Weekly or more", "responses": 30, "mean_satisfaction": 3.63 }
+    ],
+    "Order problem in the last 3 months": [
+      { "name": "No", "responses": 40, "mean_satisfaction": 3.75 },
+      { "name": "Yes", "responses": 44, "mean_satisfaction": 3.07 }
+    ]
+  },
+  "spearman_associations": [
+    { "name": "Customer service", "rho": 0.76, "responses": 80 },
+    { "name": "Food condition", "rho": 0.73, "responses": 81 },
+    { "name": "Courier behavior", "rho": 0.65, "responses": 78 },
+    { "name": "App usability", "rho": 0.64, "responses": 77 },
+    { "name": "Refunds and complaints", "rho": 0.63, "responses": 74 },
+    { "name": "Delivery speed", "rho": 0.61, "responses": 82 },
+    { "name": "Order accuracy", "rho": 0.59, "responses": 82 },
+    { "name": "Price and fees", "rho": 0.55, "responses": 76 }
+  ],
+  "recommendation": { "yes": 61, "no": 23 },
+  "continue_using": { "yes": 50, "maybe": 20, "no": 14 }
+}

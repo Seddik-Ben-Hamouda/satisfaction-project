@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="An independent student project exploring Glovo customer feedback."
+    >
+    <title>Glovo Customer Insights | Student Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Glovo customer insights home">
+          <img src="assets/glovo-logo.jpg" alt="Glovo">
+          <span class="brand-caption">CUSTOMER INSIGHTS</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="visually-hidden">Toggle navigation</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#data-sources">Data sources</a>
+          <a href="#model">Model results</a>
+          <a class="nav-cta" href="survey.html">Open survey dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-wrap" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT STUDENT PROJECT</p>
+          <h1>Customer feedback,<br><span>made easier to understand.</span></h1>
+          <p class="hero-description">
+            Explore Glovo customer feedback from a survey and app reviews,
+            and see how a simple model predicts survey satisfaction.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#data-sources">Explore the data</a>
+            <a class="button button-secondary" href="#model">See the model results</a>
+          </div>
+          <p class="hero-note">
+            The survey model predicts high satisfaction (ratings 4-5) or lower
+            satisfaction (ratings 1-3).
+          </p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring ring-one"></div>
+          <div class="art-ring ring-two"></div>
+          <div class="art-card">
+            <span class="art-card-label">CUSTOMER FEEDBACK</span>
+            <span class="art-card-title">Listen.<br>Learn.<br>Improve.</span>
+            <span class="art-card-mark">G</span>
+          </div>
+          <span class="art-spark spark-one"></span>
+          <span class="art-spark spark-two"></span>
+        </div>
+      </section>
+
+      <section class="stats-strip section-wrap" id="overview" aria-label="Project at a glance">
+        <article class="stat-card">
+          <span class="stat-number">84</span>
+          <span class="stat-label">clean survey responses</span>
+          <span class="stat-detail">Used for satisfaction modelling</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-number">3</span>
+          <span class="stat-label">models compared</span>
+          <span class="stat-detail">Decision Tree, Logistic Regression, Random Forest</span>
+        </article>
+        <article class="stat-card stat-card-highlight">
+          <span class="stat-number">0.88</span>
+          <span class="stat-label">selected model's cross-validation F1</span>
+          <span class="stat-detail">Logistic Regression · 5-fold average</span>
+        </article>
+      </section>
+
+      <section class="content-section section-wrap" id="data-sources">
+        <div class="section-heading">
+          <p class="eyebrow">TWO SOURCES, TWO VIEWS</p>
+          <h2>Start with what customers shared</h2>
+          <p>
+            Each dataset answers a different question. We keep the survey and
+            app reviews separate rather than treating them as matching records.
+          </p>
+        </div>
+
+        <div class="source-grid">
+          <article class="source-card survey-card">
+            <div class="source-icon" aria-hidden="true">01</div>
+            <p class="card-kicker">SURVEY</p>
+            <h3>How do users rate Glovo's service?</h3>
+            <p>
+              Survey respondents rated eight service areas and gave an overall
+              satisfaction score. This is the data used by the prediction model.
+            </p>
+            <span class="source-file">glovo_survey_clean.csv</span>
+            <a class="source-link" href="survey.html">Explore survey insights <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="source-card reviews-card">
+            <div class="source-icon" aria-hidden="true">02</div>
+            <p class="card-kicker">APP REVIEWS</p>
+            <h3>What do app reviewers say?</h3>
+            <p>
+              Google Play review text and star ratings offer a separate view
+              of customer feedback, explored with charts and text analysis.
+            </p>
+            <span class="source-file">glovo_reviews_clean.csv</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="model-section" id="model">
+        <div class="section-wrap model-layout">
+          <div>
+            <p class="eyebrow eyebrow-light">THE FIRST PREDICTION MODEL</p>
+            <h2>Logistic Regression was selected</h2>
+            <p class="model-description">
+              It had the highest average F1 score during five-fold
+              cross-validation on the training responses.
+            </p>
+            <a class="button button-light" href="#next-steps">How the project continues</a>
+          </div>
+          <div class="model-score">
+            <div class="score-main">
+              <span class="score-value">0.74</span>
+              <span class="score-label">F1 on 17 held-out responses</span>
+            </div>
+            <div class="score-divider"></div>
+            <p>
+              This is an initial result from a small test group, not a guarantee
+              of how the model will perform on future users.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="next-section section-wrap" id="next-steps">
+        <a
+          class="next-panel dashboard-link"
+          href="survey.html"
+          aria-label="Open the survey insights dashboard"
+        >
+          <div>
+            <p class="eyebrow">SURVEY DASHBOARD</p>
+            <h2>Explore the survey results</h2>
+            <p>
+              Open the dashboard for satisfaction scores, all eight service
+              ratings, respondent-group comparisons, and rating associations.
+            </p>
+            <span class="dashboard-link-label">Open the survey dashboard <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="next-badge" aria-hidden="true">
+            <span>DATA</span>
+            <span>INSIGHTS</span>
+            <span>ACTION</span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-wrap footer-inner">
+        <p>Independent student project · Not affiliated with or endorsed by Glovo</p>
+        <p>
+          These results describe available customer feedback, not Glovo's
+          internal order or operations data.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

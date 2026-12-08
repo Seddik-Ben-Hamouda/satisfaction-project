@@ -24,7 +24,7 @@ The raw and cleaned review files each contain 6,600 reviews. The data covers Oct
 | Raw CSV | `content` (review text), `score` (1–5 stars), `at` (date), `reviewId`, and other review details |
 | Clean CSV | `content`, `text_norm` (lowercase review text), `score`, `at`, `high_satisfaction`, `n_chars`, `n_words`, `has_arabic`, and `is_repeated_text` |
 
-`high_satisfaction` is the review label: `1` means a rating of 4 or 5 stars; `0` means 1, 2, or 3 stars. The survey asks users to rate Glovo service factors and overall satisfaction. Model training and the prediction interface are planned next steps.
+`high_satisfaction` is the review label: `1` means a rating of 4 or 5 stars; `0` means 1, 2, or 3 stars. The survey asks users to rate Glovo service factors and overall satisfaction. A first survey model is available; comparing models and building a prediction interface are future steps.
 
 ## Run it from the terminal: quick steps
 
@@ -172,6 +172,48 @@ Review charts are in [figures/glovo_reviews/](figures/glovo_reviews/), and surve
 
 There is no separate automated test suite in this repository. Running the analysis scripts above is the available way to check that the data and setup work.
 
+## Train the three satisfaction models
+
+The modeling scripts use `data/clean/glovo_survey_clean.csv` to predict high overall satisfaction (ratings 4-5) versus lower satisfaction (ratings 1-3). All three use the same stratified 80/20 split.
+
+Train the Decision Tree:
+
+```powershell
+.\venv\Scripts\python.exe scripts\modeling\train_decision_tree.py
+```
+
+Train Logistic Regression:
+
+```powershell
+.\venv\Scripts\python.exe scripts\modeling\train_logistic_regression.py
+```
+
+Train the Random Forest:
+
+```powershell
+.\venv\Scripts\python.exe scripts\modeling\train_random_forest.py
+```
+
+Each script trains one model on 80% of eligible responses, prints accuracy, precision, recall, F1, and a confusion matrix for the held-out 20%, and saves its model in `models/`.
+
+After running all three training scripts, compare them:
+
+```powershell
+.\venv\Scripts\python.exe scripts\modeling\compare_models.py
+```
+
+The comparison script prints five-fold cross-validation scores using only the training responses, reports scores on the held-out responses, and selects the model with the highest cross-validation F1. The held-out test scores are not used to select the model.
+
+## Open the website prototype
+
+From the project root, start a local web server:
+
+```powershell
+.\venv\Scripts\python.exe -m http.server 8000 --directory web
+```
+
+Then open `http://localhost:8000` in a browser. Press `Ctrl+C` in the terminal to stop the server. The homepage links to a survey dashboard with aggregate findings and charts. The review dashboard and prediction demo are planned next.
+
 ## Rebuild the cleaned dataset (optional)
 
 If you intentionally want to regenerate the cleaned CSV from the raw CSV, run:
@@ -221,7 +263,23 @@ satisfaction-project/
 │   │   ├── check_arabizi.py            # Estimate Arabizi-like text share
 │   │   ├── make_review_charts.py       # Create review charts
 │   │   └── analyze_survey.py           # Analyze survey and create charts
-│   └── modeling/                       # Model training/evaluation (planned)
+│   └── modeling/
+│       ├── train_decision_tree.py      # Train the Decision Tree
+│       ├── train_logistic_regression.py # Train Logistic Regression
+│       ├── train_random_forest.py      # Train the Random Forest
+│       └── compare_models.py           # Compare models and select one
+├── models/                              # Saved trained models (generated)
+├── web/
+│   ├── assets/
+│   │   ├── survey/                     # Branded copies of survey charts
+│   │   └── glovo-logo.jpg              # User-provided logo image
+│   ├── data/
+│   │   └── survey_summary.json         # Aggregate survey results, no individual rows
+│   ├── app.js                           # Shared navigation interaction
+│   ├── index.html                       # Website overview
+│   ├── styles.css                       # Responsive shared styling
+│   ├── survey.html                      # Survey dashboard page
+│   └── survey.js                        # Loads summary data and builds tables
 ├── requirements.txt                    # Python dependencies
 └── README.md
 ```
